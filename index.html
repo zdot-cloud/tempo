@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px}
@@ -523,6 +524,57 @@
   .foot-bar a:hover{opacity:.5}
   .foot-bar .right{margin-left:auto;opacity:.65}
 
+
+  /* ---------- premium motion (2027-01-01) ---------- */
+  html.anim header{animation:navIn .9s cubic-bezier(.22,1,.36,1) both}
+  @keyframes navIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:translateY(0)}}
+  html.anim header.nav-hidden{animation:none}
+  html.anim .dots{animation:dotDrift 26s ease-in-out infinite alternate}
+  @keyframes dotDrift{from{background-position:0 0}to{background-position:52px 26px}}
+  html.anim .rv{opacity:0;transform:translateY(38px) scale(.986);filter:blur(7px);
+    transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),filter .95s cubic-bezier(.22,1,.36,1);
+    transition-delay:var(--d,0s);will-change:opacity,transform,filter}
+  html.anim .rv.rv-l{transform:translateX(-52px) translateY(10px)}
+  html.anim .rv.rv-r{transform:translateX(52px) translateY(10px)}
+  html.anim .rv.rv-z{transform:translateY(46px) scale(.93)}
+  html.anim .rv.rv-down{transform:translateY(-34px)}
+  html.anim .rv.in{opacity:1;transform:none;filter:blur(0)}
+  html.anim .hero h1.rv{transform:translateY(52px) scale(.98);filter:blur(12px)}
+  html.anim .hero h1.rv.in{transform:none;filter:blur(0)}
+  .pill{position:relative;overflow:hidden}
+  .pill::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .65s ease}
+  .pill:hover::after{left:125%}
+  .pill.black:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(13,17,23,.28)}
+  .step-card,.svc-card,.plan,.upd,.faq-item,.privacy-card,.zdots-card,.dl-card,.compare,.changelog{
+    transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)}
+  .step-card:hover,.svc-card:hover,.faq-item:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(40,110,190,.20)}
+  .plan:hover{transform:translateY(-8px)}
+  html.anim .step-card.rv.in:hover,html.anim .svc-card.rv.in:hover,html.anim .faq-item.rv.in:hover,html.anim .upd.rv.in:hover{transform:translateY(-6px)}
+  html.anim .plan.rv.in:hover{transform:translateY(-8px)}
+  .upd:hover{transform:translateY(-6px)}
+  .upd .thumb{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .upd:hover .thumb{transform:scale(1.025)}
+  html.anim .float-card{animation:floaty 5.2s ease-in-out infinite}
+  html.anim .fc-cycle{animation-delay:-1.7s}
+  html.anim .fc-break{animation-delay:-3.1s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  html.anim .promo-orbit{animation:orbitSpin 46s linear infinite}
+  @keyframes orbitSpin{to{transform:rotate(360deg)}}
+  html.anim .announce .dot{animation:pulse 1.8s infinite}
+  html.anim .giant.rv{transform:translateY(70px);letter-spacing:-.06em}
+  html.anim .giant.rv.in{transform:none}
+  .gal-tabs button,.chip{transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s,box-shadow .25s}
+  .gal-tabs button:hover,.chip:hover{transform:translateY(-2px)}
+  .shot-panel.on{animation:shotIn .65s cubic-bezier(.22,1,.36,1) both}
+  @keyframes shotIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+  @media (max-width:680px){
+    html.anim .rv.rv-l,html.anim .rv.rv-r{transform:translateY(34px)}
+    html.anim .rv{transition-duration:.75s}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html.anim .rv{opacity:1!important;transform:none!important;filter:none!important}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation:none!important;transition:none!important}
@@ -636,7 +688,7 @@
     <h1>The wellbeing-first way<br>to know your PC time</h1>
     <p class="lede">Tempo quietly counts every app, every hour on your Windows PC — then turns it into a calmer, healthier relationship with your screen.</p>
     <div class="ctas">
-      <a class="pill black" href="#download">
+      <a class="pill black dl-direct" id="hero-dl-btn" href="https://github.com/zdot-cloud/tempo/releases/download/v1.9.4/TempoSetup-1.9.4.exe">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8.4" height="8.4"/><rect x="12.6" y="3" width="8.4" height="8.4"/><rect x="3" y="12.6" width="8.4" height="8.4"/><rect x="12.6" y="12.6" width="8.4" height="8.4"/></svg>
         Download for Windows
       </a>
@@ -1435,7 +1487,7 @@
       <svg class="win-logo" width="44" height="44" viewBox="0 0 24 24" fill="#2f7fe0" aria-hidden="true"><rect x="3" y="3" width="8.4" height="8.4"/><rect x="12.6" y="3" width="8.4" height="8.4"/><rect x="3" y="12.6" width="8.4" height="8.4"/><rect x="12.6" y="12.6" width="8.4" height="8.4"/></svg>
       <h3>Tempo v1.9.4 for Windows</h3>
       <p>One installer, the whole app. Already running Tempo? You don't need it — Tempo checks for updates itself and installs the latest version, keeping all your data and settings.</p>
-      <a class="pill black big" id="dl-btn" href="https://github.com/zdot-cloud/tempo/releases/download/v1.9.4/TempoSetup-1.9.4.exe">
+      <a class="pill black big dl-direct" id="dl-btn" href="https://github.com/zdot-cloud/tempo/releases/download/v1.9.4/TempoSetup-1.9.4.exe">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8.4" height="8.4"/><rect x="12.6" y="3" width="8.4" height="8.4"/><rect x="3" y="12.6" width="8.4" height="8.4"/><rect x="12.6" y="12.6" width="8.4" height="8.4"/></svg>
         Download for Windows
       </a>
@@ -1701,10 +1753,56 @@
 <script>
 fetch("https://raw.githubusercontent.com/zdot-cloud/tempo-updates/main/update.json").then(r=>r.json()).then(u=>{
   if(!u.version) return;
-  var b=document.getElementById("dl-btn");
-  if(b) b.href="https://github.com/zdot-cloud/tempo/releases/download/v"+u.version+"/TempoSetup-"+u.version+".exe";
+  document.querySelectorAll(".dl-direct").forEach(function(b){b.href="https://github.com/zdot-cloud/tempo/releases/download/v"+u.version+"/TempoSetup-"+u.version+".exe";});
   document.querySelectorAll(".dl-card h3").forEach(e=>e.textContent="Tempo v"+u.version+" for Windows");
 }).catch(()=>{});
+</script>
+
+<script>
+/* scroll-reveal: every text & card animates in from its own direction */
+(function(){
+  if(!document.documentElement.classList.contains('anim'))return;
+  var groups=[
+    ['.hero .announce','rv-down',0],['.hero h1','',.12],['.hero .lede','',.30],
+    ['.hero .ctas','rv-z',.46],['.hero .banner','',.60],['.stage','rv-z',.15],
+    ['.promo-copy','rv-l',0],['.promo-visual','rv-r',.12],['.stage-cta','',0]
+  ];
+  var seen=new Set();
+  function tag(el,variant,delay){
+    if(!el||seen.has(el))return; seen.add(el);
+    el.classList.add('rv'); if(variant)el.classList.add(variant);
+    if(delay)el.style.setProperty('--d',delay+'s');
+  }
+  groups.forEach(function(g){document.querySelectorAll(g[0]).forEach(function(el){tag(el,g[1],g[2])});});
+  /* section headings & copy */
+  document.querySelectorAll('section.block .eyebrow, .upd-head .eyebrow').forEach(function(el){tag(el,'rv-down',0)});
+  document.querySelectorAll('section.block .sec-head, .upd-head h2, .upd-head .sec-head').forEach(function(el){tag(el,'',.08)});
+  document.querySelectorAll('section.block .sec-sub').forEach(function(el){tag(el,'',.18)});
+  /* feature rows: text from one side, visual from the other */
+  document.querySelectorAll('.frow').forEach(function(row,i){
+    var flip=row.classList.contains('flip');
+    tag(row.querySelector('.ftext'),flip?'rv-r':'rv-l',0);
+    tag(row.querySelector('.clone-slot'),flip?'rv-l':'rv-r',.14);
+  });
+  /* cards stagger in */
+  ['.step-card','.svc-card','.plan','.upd','.faq-item','.cl-row','.crow','.dl-meta span','.promo-points span'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){tag(el,i%3===0?'rv-l':(i%3===2?'rv-r':'rv-z'),(i%3)*.13)});
+  });
+  ['.gal-tabs','.gal-stage','.privacy-card','.account-grid','.zdots-card','.compare','.changelog','.dl-card','.chips','.giant','.foot-cols > div'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){tag(el,sel==='.giant'?'':'rv-z',Math.min(i,3)*.1)});
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.setProperty('--d','0s')},1500);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  seen.forEach(function(el){io.observe(el)});
+  /* safety: never leave anything hidden */
+  setTimeout(function(){seen.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight)el.classList.add('in');
+  })},2600);
+})();
 </script>
 </body>
 </html>
