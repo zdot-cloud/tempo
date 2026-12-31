@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:clip}
+  html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px}
   body{
     font-family:"Inter",system-ui,sans-serif;color:#0b1526;
     background:
@@ -38,8 +38,12 @@
     border-radius:26px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(40,110,190,.14)}
 
   /* ---------- nav ---------- */
-  header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+  header{position:sticky;top:0;z-index:50;will-change:transform;
+    transition:transform .38s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s,visibility 0s}
   header.scrolled{background:rgba(226,243,253,.72);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(11,21,38,.06)}
+  /* smart header: slides away scrolling down, returns scrolling up */
+  header.nav-hidden{transform:translateY(-110%);visibility:hidden;pointer-events:none;
+    transition:transform .38s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s,visibility 0s linear .38s}
   .nav{display:flex;align-items:center;gap:30px;padding:16px 28px;max-width:1400px;margin:0 auto;position:relative}
   .brand{display:flex;align-items:center;gap:9px;font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;min-height:36px}
   .brand svg{display:block}
@@ -1511,9 +1515,35 @@
     }
   });
 
-  /* ---------- nav ---------- */
+  /* ---------- nav: smart header (hide on scroll down, show on scroll up) ---------- */
   var hdr=$("#hdr");
-  addEventListener("scroll",function(){hdr.classList.toggle("scrolled",scrollY>24)},{passive:true});
+  var lastY=Math.max(scrollY,0),navTicking=false;
+  function updateNav(){
+    navTicking=false;
+    var y=Math.max(scrollY,0),dy=y-lastY;
+    hdr.classList.toggle("scrolled",y>24);
+    if(y<=80){
+      hdr.classList.remove("nav-hidden"); /* always visible near the top */
+    }else if(dy>6){
+      hdr.classList.add("nav-hidden"); /* scrolling down: hide */
+      var openMenu=$("#menu");
+      if(openMenu&&openMenu.classList.contains("open")){
+        openMenu.classList.remove("open");
+        var mb=$("#menuBtn");
+        mb.setAttribute("aria-expanded","false");
+        mb.innerHTML=ICON_MENU;
+      }
+    }else if(dy<-6){
+      hdr.classList.remove("nav-hidden"); /* scrolling up: show */
+    }else{
+      return; /* tiny move: keep lastY so slow scrolls still accumulate */
+    }
+    lastY=y;
+  }
+  addEventListener("scroll",function(){
+    if(!navTicking){navTicking=true;requestAnimationFrame(updateNav)}
+  },{passive:true});
+  hdr.addEventListener("focusin",function(){hdr.classList.remove("nav-hidden")});
   var ICON_MENU='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',ICON_X='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var menuBtn=$("#menuBtn"),menu=$("#menu");
   menuBtn.addEventListener("click",function(){
